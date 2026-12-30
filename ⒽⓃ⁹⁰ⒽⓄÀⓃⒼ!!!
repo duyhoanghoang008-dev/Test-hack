@@ -1,0 +1,103 @@
+
+-- ⒽⓃ⁹⁰ⒽⓄÀⓃⒼ MENU
+-- Neon Purple UI
+-- Standalone demo
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "HN90_HOANG_MENU"
+Gui.ResetOnSpawn = false
+Gui.Parent = PlayerGui
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.fromOffset(300, 390)
+Main.Position = UDim2.new(0.5, -150, 0.5, -195)
+Main.BackgroundColor3 = Color3.fromRGB(20, 10, 35)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Parent = Gui
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 15)
+Corner.Parent = Main
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Color = Color3.fromRGB(180, 70, 255)
+Stroke.Thickness = 2
+Stroke.Parent = Main
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 55)
+Title.BackgroundTransparency = 1
+Title.Text = "ⒽⓃ⁹⁰ⒽⓄÀⓃⒼ"
+Title.TextColor3 = Color3.fromRGB(220, 160, 255)
+Title.TextSize = 23
+Title.Font = Enum.Font.GothamBold
+Title.Parent = Main
+
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.fromOffset(30, 30)
+Close.Position = UDim2.new(1, -38, 0, 10)
+Close.Text = "X"
+Close.TextColor3 = Color3.new(1,1,1)
+Close.BackgroundColor3 = Color3.fromRGB(130, 30, 180)
+Close.Parent = Main
+
+local List = Instance.new("Frame")
+List.Size = UDim2.new(1, -20, 1, -75)
+List.Position = UDim2.fromOffset(10, 65)
+List.BackgroundTransparency = 1
+List.Parent = Main
+
+local Layout = Instance.new("UIListLayout")
+Layout.Padding = UDim.new(0, 9)
+Layout.Parent = List
+
+local function CreateButton(name)
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1, 0, 0, 42)
+    Button.BackgroundColor3 = Color3.fromRGB(48, 25, 75)
+    Button.TextColor3 = Color3.new(1,1,1)
+    Button.TextSize = 15
+    Button.Font = Enum.Font.GothamBold
+    Button.Text = name .. " : OFF"
+    Button.Parent = List
+
+    local C = Instance.new("UICorner")
+    C.CornerRadius = UDim.new(0, 9)
+    C.Parent = Button
+
+    local enabled = false
+
+    Button.MouseButton1Click:Connect(function()
+        enabled = not enabled
+
+        Button.Text = name ..
+            (enabled and " : ON" or " : OFF")
+
+        Button.BackgroundColor3 = enabled
+            and Color3.fromRGB(135, 40, 210)
+            or Color3.fromRGB(48, 25, 75)
+    end)
+
+    return Button
+end
+
+CreateButton("Farm Level")
+CreateButton("Farm Mastery")
+CreateButton("Farm Boss")
+CreateButton("Farm Quest")
+CreateButton("Auto Collect")
+CreateButton("Auto Stats")
+
+Close.MouseButton1Click:Connect(function()
+    Gui.Enabled = false
+end)
+
+print("HN90 HOANG MENU READY")
